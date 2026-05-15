@@ -1,0 +1,10 @@
+[build]
+builder = "nixpacks"
+
+[build.nixpacksPlan.phases.setup]
+nixPkgs = ["ffmpeg", "python311", "python311Packages.pip"]
+
+[deploy]
+startCommand = "python app.py"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
